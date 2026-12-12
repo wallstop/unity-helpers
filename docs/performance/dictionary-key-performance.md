@@ -369,8 +369,13 @@ hit/miss caller loops per arm, .NET 10) measures dense-8 miss at 0.533–0.546 n
 0.538–0.546 ns/op for current across repeated runs, with hits equal as well. `DOTNET_JitDisasm`
 shows both arms inline `TryGet` at Tier1; the listings differ only in register allocation and the
 current arm's zero-key side-store guard inside the inlined body. The dense-8 miss ratio near 2x in
-the 111-row consumer harness therefore does not reproduce in a minimal caller and is a JIT
-code-layout property of that harness's compilation unit, not a production `TryGet` cost. Mono and
-native players remain unmeasured on this host. The insert overhead mechanism (dense-index arrays,
-about 31–34% more bytes per fresh build) is unchanged and remains the accepted price of the
-iteration win recorded above.
+the 111-cell consumer harness recorded in
+[intmap-consumer-evidence.json](./intmap-consumer-evidence.json) therefore does not reproduce in a
+minimal caller and is a JIT code-layout property of that harness's compilation unit, not a
+production `TryGet` cost. Mono and native players remain unmeasured on this host. The insert
+overhead mechanism (dense-index arrays, about 31–34% more bytes per fresh build) is unchanged and
+remains the accepted price of the iteration win recorded above. The minimal-harness timings and
+disassembly notes are recorded on
+[#1378](https://github.com/Ambiguous-Interactive/unity-helpers/issues/1378); its scratch sources
+remain in ignored session storage, so the sealed consumer evidence above is the durable receipt
+for the ratio this section explains.
